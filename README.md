@@ -1,59 +1,48 @@
 # RISY FaceLog
 
-### Face-recognition attendance for any organisation. Look at the camera, you're in.
+### Adopted by Radhwa International School, Yanbu (boys section) as its attendance system
 
-Real-time, GPU-accelerated face recognition built into a complete **attendance system**. People walk up, look at a camera, and their attendance is logged automatically. No cards, no sign-in sheets, no queues. A web interface handles enrolment, people, reports and settings.
+A face-recognition attendance system designed and built by **A Abdul Hadi, a Grade 12 student**. After seeing it working, the school principal chose it as the school's attendance system, and it is now running as a pilot at the school.
 
-Designed and built by **A Abdul Hadi**.
+Real-time, GPU-accelerated face recognition built into an **attendance system**. People look at a camera and their attendance is logged automatically by face. A web interface handles enrolment, people, reports and settings.
 
 See [LICENSE](LICENSE): all rights reserved. The source code is not published in this repository.
 
 ---
 
-## At a glance
+## From student project to school system
 
 | | |
 |---|---|
-| **What it does** | Recognises people by face and logs attendance automatically |
-| **Speed** | Real-time on a single NVIDIA GPU |
-| **Spoof-proof** | Photos, phone screens and prints don't count as a person |
-| **Easy setup** | Guided enrolment: about a minute per person, no technical help |
-| **Reports** | Excel exports by day, period and group, with a live preview |
-| **Private by design** | Face data encrypted on your own machine, never sent to a cloud |
+| **Built by** | A Abdul Hadi, Grade 12 |
+| **Adopted by** | Radhwa International School, Yanbu, boys section |
+| **Decision** | The school principal approved it as the school's attendance system |
+| **Status** | Running as a pilot at the school |
 
-## Who it's for
-
-Anywhere people need to be checked in reliably:
-
-- **Offices and companies:** staff clock-in at the front door.
-- **Schools and colleges:** daily class or campus attendance.
-- **Factories and warehouses:** shift attendance without cards that get lost or shared.
-- **Clinics, gyms and clubs:** members and staff checked in hands-free.
-- **Events and training sessions:** quick, contactless registration.
-
-People are organised into groups (departments, classes, teams, shifts), so reports can be filtered the way your organisation works.
+It was designed as a full system a school can actually run, with enrolment, reports for staff, anti-spoofing, an admin login and encrypted face data, not just a recognition demo.
 
 ---
 
 ## Table of contents
 
+0. [From student project to school system](#from-student-project-to-school-system)
 1. [Overview](#overview)
 2. [Screenshots](#screenshots)
 3. [Features](#features)
-4. [How it works](#how-it-works)
-5. [Anti-spoofing](#anti-spoofing)
-6. [Enrolment](#enrolment)
-7. [Attendance logic](#attendance-logic)
-8. [Web interface](#web-interface)
-9. [Reports](#reports)
-10. [Security and privacy](#security-and-privacy)
-11. [Architecture](#architecture)
-12. [Tech stack](#tech-stack)
-13. [Configuration](#configuration)
-14. [Requirements](#requirements)
-15. [Status and limitations](#status-and-limitations)
-16. [Roadmap](#roadmap)
-17. [Licence](#licence)
+3. [How it works](#how-it-works)
+4. [Anti-spoofing](#anti-spoofing)
+5. [Enrolment](#enrolment)
+6. [Attendance logic](#attendance-logic)
+7. [Web interface](#web-interface)
+8. [Reports](#reports)
+9. [Security and privacy](#security-and-privacy)
+10. [Architecture](#architecture)
+11. [Tech stack](#tech-stack)
+12. [Configuration](#configuration)
+13. [Requirements](#requirements)
+14. [Status and limitations](#status-and-limitations)
+15. [Roadmap](#roadmap)
+16. [Licence](#licence)
 
 ---
 
@@ -72,17 +61,17 @@ It is designed as a complete system, not just a model demo:
 
 ## Screenshots
 
-Screenshots show the interface only. No names, ID numbers or face images are published here: an organisation's records and face data belong to that organisation and stay on its own machine.
+Screenshots show the interface only. No student names, ID numbers or face images are published here: the school's records and face data belong to the school and stay on the school's own machine.
 
 **Live page.** The camera stays off until it is started.
 
 ![Live page](docs/screenshots/live-ready.jpg)
 
-**Add person.** Guided enrolment: name, ID, optional number and group, then 5 angles and 40 samples in about 30 seconds.
+**Add person.** Guided enrolment: name, ID, optional roll number and class, then 5 angles and 40 samples in about 30 seconds.
 
 ![Add person](docs/screenshots/add-person.jpg)
 
-**Reports.** Excel exports with filters by day, group, present/absent, sort order and layout, plus a live preview of what the file will contain.
+**Reports.** Excel exports with filters by day, class, present/absent, sort order and layout, plus a live preview of what the file will contain.
 
 ![Reports](docs/screenshots/reports.jpg)
 
@@ -164,7 +153,7 @@ A face-recognition attendance system is only useful if holding up someone's phot
 
 Adding a person takes about a minute and needs no technical knowledge:
 
-1. An admin opens **Add person** and enters the person's full name, ID, an optional number and their group (department, class, team or shift). People can also be brought in at once with **Import list**, then scanned later.
+1. An admin opens **Add person** and enters the person's full name, ID, an optional roll number and their class or group. People can also be brought in at once with **Import list**, then scanned later.
 2. A spoken instruction asks everyone else to step out of view, then a countdown runs.
 3. The person looks at the camera, then turns left, right, up and down. Several samples are taken at each of five poses.
 4. Every sample passes quality gates: face size, sharpness, lighting (too dark, too bright, uneven side-light) and head angle.
@@ -191,7 +180,7 @@ The interface is a React single-page app served by the same local server. Pages:
 | **Home** | Landing page. |
 | **Live** | Camera view with boxes, names and status (Verifying, Move closer, Move back, Face covered, Spoof blocked). Also used as the entrance kiosk screen. |
 | **Add person** | Guided enrolment. |
-| **People** | Everyone on file, grouped by department, class or team, with enrolled / still-to-scan counts, list import, scanning and permanent erase. |
+| **People** | Everyone on file, grouped by class, with enrolled / still-to-scan counts, list import, scanning and permanent erase. |
 | **Reports** | Attendance reports, with export. |
 | **Settings** | Recognition tuning, camera choice, camera picture controls, anti-spoof toggle, admin password. |
 | **Login** | Admin sign-in. |
@@ -205,7 +194,7 @@ Other interface features: keyboard shortcuts for the pages, selectable themes, s
 - **People list:** everyone on file and who has had their face scanned.
 - **Recognition log:** every time the camera recognised someone.
 
-Reports are exported as **Excel (.xlsx)** files. The Reports page lets you choose the day or period, which groups to include, everyone / present only / absent only, the sort order (name, ID or number), and either one sheet per group or everyone on one sheet. A live preview shows what the file will contain before you download it.
+Reports are exported as **Excel (.xlsx)** files. The Reports page lets you choose the day or period, which classes to include, everyone / present only / absent only, the sort order (name, admission number or roll number), and either one sheet per class or everyone on one sheet. A live preview shows what the file will contain before you download it.
 
 ## Security and privacy
 
@@ -281,7 +270,8 @@ Raising the match threshold reduces false accepts; lowering it reduces misses.
 
 ## Status and limitations
 
-A working system, tested by the author against phone photos, phone video and prints, in different lighting, and with a larger employee database.
+Running as a pilot at Radhwa International School, Yanbu (boys section), with the principal's approval. Tested by the author against phone photos, phone video and prints, in different lighting, and with a larger employee database.
+
 Known limitations:
 
 - Anti-spoofing is a strong defence, not a guarantee. Very high-quality presentation attacks (for example 3-D masks) are beyond its scope.
@@ -298,10 +288,6 @@ An optional extra second-opinion anti-spoof model exists but is **switched off**
 - Role-based accounts (separate manager and admin roles).
 - Pilot evaluation with measured false-accept and false-reject rates.
 - Packaged installer.
-
-## Interested?
-
-If your organisation wants something like this, or you'd like a custom build, get in touch through my GitHub profile or LinkedIn.
 
 ## Licence
 
